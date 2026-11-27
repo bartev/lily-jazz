@@ -11,7 +11,11 @@ This is a **LilyPond** music notation repository focused on **jazz transcription
 - **File types**: `.ly` (LilyPond source files), `.ily` (include files), `.pdf` (compiled output)
 
 ### Repository Structure
-- `ljv/`: Main working directory for lead sheets and transcriptions (150+ files)
+- `transcriptions/`: NEW home for solo/phrase transcriptions (use for all new work)
+  - `tunes/`: full-tune transcriptions, e.g. `autumn-leaves-zoot.ly`
+  - `phrases/`: short phrase transcriptions
+  - `out/`: built PDFs (git-ignored)
+- `jlv/`: Older lead sheets and transcriptions (170+ files, mixed styles); not being reorganized
 - `real-book-scores/`: Real Book style jazz standards
 - `templates/`: Reusable templates for different ensemble types
 - `plugins/`: Custom LilyPond extensions and fonts
@@ -70,6 +74,31 @@ Located in `plugins/bv-lilyjazz/stylesheets/bv_definitions.ily`, provides:
 - `\marksans` - Sans-serif markup in blue
 - `date` - Auto-generated date variable
 - `bvTagline` - "Bartev - YYYY-MM-DD"
+
+## Transcriptions Workflow (`transcriptions/`)
+
+### Boilerplate: `bv_transcribe.ily`
+- One include replaces the old 6 includes + `realbook_layout.ily`
+- Set metadata in a standard `\header { ... }` AFTER the include
+  - Fields: `title`, `composer`, `arranger` (soloist), `instrument`, `meter` (tempo), `transcribed`, `tagline`, `copyright`
+- Why it works: the title markup reads `\header` fields at typeset time
+  - `realbook_layout.ily` reads plain variables at include time, so it must come after `title = ...`
+- Song-specific parts stay in the file: `global` (key/time), chords, melody, `\score`
+- Start new files from `transcriptions/tunes/autumn-leaves-zoot.ly`
+
+### Building
+```bash
+just build                      # only stale files (missing PDF, or .ly/.ily newer)
+just build autumn-leaves-zoot   # one file by name, always rebuilt
+just build-all                  # everything
+just publish                    # rsync PDFs to ~/Documents/ljv-pdfs/transcriptions/
+```
+- Script: `scripts/build-transcriptions.sh` (uses `-I` for stylesheets, so no symlinks needed to build)
+- Output: `transcriptions/out/<tunes|phrases>/NAME.pdf`
+
+### Environment caveat
+- `brew install lilypond` is blocked on the Apple machine (dependency `jbig2dec` is AGPL, forbidden by `HOMEBREW_FORBIDDEN_LICENSES`)
+- Do not work around the license policy; compile where LilyPond is available
 
 ## Typical File Structure
 
@@ -164,7 +193,7 @@ LilyPond files in this repo follow these patterns:
 
 ## Key Directories to Know
 
-- **Working files**: `ljv/` (main active scores)
+- **Working files**: `transcriptions/` (new), `jlv/` (legacy)
 - **Templates**: `templates/` (copy, don't modify originals)
 - **Custom code**: `plugins/bv-lilyjazz/stylesheets/`
 - **Examples**: `learning-2022-08/`, `demos/`, `book-examples/`
