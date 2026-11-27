@@ -16,7 +16,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SRC="$ROOT/transcriptions"
 OUT="$SRC/out"
-STYLES="$ROOT/plugins/bv-lilyjazz/stylesheets"
+STYLES="$ROOT/stylesheets"
 ROMAN="$ROOT/plugins/lilypond-roman-numeral-tool"
 
 pdf_for() {

@@ -83,7 +83,7 @@
     %% Show barline at beginning of lines
     \override SystemStartBar.collapse-height = #1
 
-    markFormatter = #format-mark-box-alphabet
+    rehearsalMarkFormatter = #format-mark-box-alphabet
   }
   \context {
     \Staff

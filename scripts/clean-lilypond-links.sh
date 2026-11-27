@@ -5,7 +5,8 @@ set -euo pipefail
 
 LILY_APP_DIR=$(brew --prefix lilypond)
 LILY_INSTALL_DIR=$(ls -d "$LILY_APP_DIR/share/lilypond/"* | sort -V | tail -n 1)
-STYLE_DIR="plugins/bv-lilyjazz/stylesheets"
+STYLE_DIR="stylesheets"
+
 
 for file in "$STYLE_DIR"/*.ily; do
   target="$LILY_INSTALL_DIR/ly/$(basename "$file")"

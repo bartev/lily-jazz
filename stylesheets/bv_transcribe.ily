@@ -146,7 +146,7 @@ chordTrack =
     \override RehearsalMark.font-family = #'jazz
     \override RehearsalMark.font-size = #6
     \override SystemStartBar.collapse-height = #1
-    markFormatter = #format-mark-box-alphabet
+    rehearsalMarkFormatter = #format-mark-box-alphabet
   }
   \context {
     \Staff
