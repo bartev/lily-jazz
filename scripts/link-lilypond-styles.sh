@@ -6,7 +6,7 @@ set -euo pipefail
 
 # === Config ===
 # Directory is relative to the project root
-STYLESHEET_DIR="plugins/bv-lilyjazz/stylesheets"
+STYLESHEET_DIR="stylesheets"
 
 # === Locate LilyPond from Homebrew ===
 echo "🔍 Locating LilyPond installation via Homebrew..."

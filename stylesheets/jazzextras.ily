@@ -2,7 +2,9 @@
 
 %% BJV 2019-11-27 change version to hopefully run with 2.18.2
 %% BJV 2022-12-27 run `convert-ly -e jazzchords.ily` to upgrade to 2.24.0
-\version "2.24.0"
+%% BJV 2026-11-27 Music functions no longer take the `parser` and `location` arguments -- remove from `comp`
+
+\version "2.26.0"
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Start with a repeat Barline
@@ -57,7 +59,7 @@ rs = {
 }
 
 % Function to print a specified number of slashes
-comp = #(define-music-function (parser location count) (integer?)
+comp = #(define-music-function (count) (integer?)
   #{
     \override Rest.stencil = #ly:percent-repeat-interface::beat-slash
     \override Rest.thickness = #0.48

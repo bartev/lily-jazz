@@ -1,29 +1,25 @@
-%%%% The stylesheet for LILYJAZZ music font and LILYJAZZ-TEXT font
-%%%%
-%%%% In order for this to work, this file's directory needs to
-%%%% be placed in LilyPond's path
-%%%%
-%%%% NOTE: If a change in the staff-size is needed, include
-%%%% this file after it, like:
-%%%%
-%%%% #(set-global-staff-size 17)
-%%%% \include "lilyjazz.ily"
-%%%%
-%%%% Copyright (C) 2014-2016 Abraham Lee (tisimst.lilypond@gmail.com)
+%% The stylesheet for LILYJAZZ music font and LILYJAZZ-TEXT font
+%%
+%% In order for this to work, this file's directory needs to
+%% be placed in LilyPond's path
+%%
+%% NOTE: If a change in the staff-size is needed, include
+%% this file after it, like:
+%%
+%% #(set-global-staff-size 17)
+%% \include "lilyjazz.ily"
+%%
+%% Copyright (C) 2014-2016 Abraham Lee (tisimst.lilypond@gmail.com)
 
-%%% BJV 2019-11-27 change version to hopefully run with 2.18.2
+%% BJV 2019-11-27 change version to hopefully run with 2.18.2
 %% BJV 2022-12-27 run `convert-ly -e jazzchords.ily` to upgrade to 2.24.0
-\version "2.24.0"
+%% BJV 2026-11-27 switch to the 2.25+/2.26 font syntax (set-global-fonts was removed)
+\version "2.26.0"
 
 \paper {
-  #(define fonts
-    (set-global-fonts
-     #:music "lilyjazz"
-     #:brace "lilyjazz"
-     #:roman "lilyjazz-text"
-     #:sans "lilyjazz-chord"
-     #:factor (/ staff-height pt 20)
-   ))
+  property-defaults.fonts.music = "lilyjazz"
+  property-defaults.fonts.serif = "lilyjazz-text"
+  property-defaults.fonts.sans = "lilyjazz-chord"
   #(set-paper-size "letter")
   between-system-space = 2.5\cm
   between-system-padding = #0
@@ -62,4 +58,3 @@
   \override LyricExtender.thickness = #3
   \override PianoPedalBracket.thickness = #2
 }
-
