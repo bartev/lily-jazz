@@ -1,4 +1,4 @@
-\version "2.24.2"
+\version "2.26.0"
 
 \include "bv_transcribe.ily"
 
@@ -7,7 +7,7 @@
   composer = "Joseph Kosma"
   arranger = "Zoot Sims"
   instrument = \instrumentTenor
-  meter = "TODO - tempo"
+  meter = "120"
   transcribed = "Bartev 2026-11"
   tagline = \bvTaglineDateTime
   copyright = "Bartev 2026"

@@ -29,7 +29,7 @@
     \Score
     \override RehearsalMark.font-family = #'jazz
     \override RehearsalMark.font-size = #5
-    markFormatter = #format-mark-box-alphabet
+    rehearsalMarkFormatter = #format-mark-box-alphabet
   }
   \context {
     \ChordNames

@@ -39,7 +39,7 @@ melody = \relative c'' {
   \key d \major
   \time 4/4
 
-  \set Score.markFormatter = #format-mark-box-alphabet
+  \set Score.rehearsalMarkFormatter = #format-mark-box-alphabet
 
   % A
   \mark \default
