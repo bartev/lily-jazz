@@ -390,7 +390,7 @@
                                                                           (text (ly:music-property mod 'label)))
                                                                       (if (not (markup? text))
                                                                           (let ((rmi (ly:context-property context 'rehearsalMark))
-                                                                                (rmf (ly:context-property context 'markFormatter)))
+                                                                                (rmf (ly:context-property context 'rehearsalMarkFormatter)))
                                                                             (if (and (integer? rmi)(procedure? rmf))
                                                                                 (let ((rmc (ly:context-property-where-defined context 'rehearsalMark)))
                                                                                   (set! text (rmf rmi rmc))

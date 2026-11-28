@@ -95,7 +95,7 @@ fluteSolo = \relative c''' {
   \set Staff.midiInstrument = "flute"
   \key c \major
   \time 2/2
-  \set Score.markFormatter = #format-mark-box-numbers
+  \set Score.rehearsalMarkFormatter = #format-mark-box-numbers
   % \partial 8 g8 |
   % \showStartRepeatBar \bar "[|:"
   \mark \default
